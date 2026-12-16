@@ -1,3 +1,19 @@
 [build]
 command = "npm run build"
 publish = "_site"
+
+# Proxy requests for security.txt to the Cabinet Office Cyber Security
+# vulnerability disclosure policy (VDP)
+#
+# https://github.com/CO-Cyber-Security/security.txt
+
+[[redirects]]
+  from = "/.well-known/security.txt"
+  to = "https://vdp.cabinetoffice.gov.uk/.well-known/security.txt"
+  status = 200 # Proxy rather than redirect
+
+[[redirects]]
+  from = "/security.txt"
+  to = "https://vdp.cabinetoffice.gov.uk/.well-known/security.txt"
+  status = 200 # Proxy rather than redirect
+  
